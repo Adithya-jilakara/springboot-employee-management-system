@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Employee Management System</title>
+</head>
+<body>
+
+	<h2>Add Employee</h2>
+
+	<form th:action="@{/saveEmployee}" th:object="${employee}"
+		method="post">
+
+		<input type="hidden" th:field="*{id}"> Name: <input
+			type="text" th:field="*{name}"> <br> <br> Email: <input
+			type="email" th:field="*{email}"> <br> <br>
+		Department: <input type="text" th:field="*{department}"> <br>
+		<br> Salary: <input type="number" th:field="*{salary}"> <br>
+		<br>
+
+		<button type="submit">Save Employee</button>
+
+	</form>
+
+	<hr>
+
+	<h2>Employee List</h2>
+
+	<table border="1">
+
+		<tr>
+			<th>ID</th>
+			<th>Name</th>
+			<th>Email</th>
+			<th>Department</th>
+			<th>Salary</th>
+			<th>Action</th>
+		</tr>
+
+		<tr th:each="emp : ${employees}">
+			<td th:text="${emp.id}"></td>
+			<td th:text="${emp.name}"></td>
+			<td th:text="${emp.email}"></td>
+			<td th:text="${emp.department}"></td>
+			<td th:text="${emp.salary}"></td>
+			<td><a th:href="@{/editEmployee/{id}(id=${emp.id})}"> Edit </a>
+
+				| <a th:href="@{/deleteEmployee/{id}(id=${emp.id})}"> Delete </a></td>
+		</tr>
+
+	</table>
+
+</body>
+</html>
