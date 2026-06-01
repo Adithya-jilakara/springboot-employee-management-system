@@ -1,125 +1,185 @@
 # Employee Management System
 
-A Spring Boot based Employee Management System that performs complete CRUD (Create, Read, Update, Delete) operations using Spring MVC, Thymeleaf, Spring Data JPA, Hibernate, and MySQL.
-
----
-
 ## Project Overview
 
-This project allows users to manage employee records through a web-based interface. Users can add new employees, view employee details, update employee information, and delete employee records. The application follows a layered architecture using Controller, Service, Repository, and Model layers.
+Employee Management System is a Spring Boot web application developed using Spring MVC, Thymeleaf, Spring Data JPA, Hibernate, and MySQL. The application allows users to manage employee records through a user-friendly web interface. It supports complete CRUD operations along with advanced features such as validation, pagination, search, sorting, exception handling, and responsive Bootstrap UI.
+
+The project follows a layered architecture consisting of Controller, Service, Repository, and Model layers, making the application maintainable and scalable.
 
 ---
 
 ## Features
 
-- Add New Employee
-- View Employee List
-- Update Employee Details
-- Delete Employee Records
-- Dynamic Thymeleaf UI
-- MySQL Database Integration
-- Spring MVC Architecture
-- Hibernate ORM Support
-- Spring Data JPA Repository Layer
-- Layered Project Structure
+* Add New Employee
+* View Employee List
+* Update Employee Details
+* Delete Employee Records
+* Employee Form Validation
+* Search Employees by Name
+* Sort Employees by Name, Department, and Salary
+* Pagination Support
+* Global Exception Handling
+* Custom Error Page
+* Responsive Bootstrap UI
+* Confirmation Dialog Before Delete
+* Dynamic Thymeleaf Integration
+* MySQL Database Integration
 
 ---
 
 ## Technologies Used
 
 ### Backend
-- Java
-- Spring Boot
-- Spring MVC
-- Spring Data JPA
-- Hibernate
+
+* Java
+* Spring Boot
+* Spring MVC
+* Spring Data JPA
+* Hibernate
 
 ### Frontend
-- Thymeleaf
-- HTML
+
+* Thymeleaf
+* HTML
+* Bootstrap 5
 
 ### Database
-- MySQL
+
+* MySQL
 
 ### Tools
-- Maven
-- Spring Tool Suite (STS)
-- MySQL Workbench
-- Git & GitHub
+
+* Maven
+* Spring Tool Suite (STS)
+* MySQL Workbench
+* Git & GitHub
 
 ### Libraries
-- Lombok
+
+* Lombok
+* Jakarta Validation API
 
 ---
 
 ## Project Architecture
 
-```text
 Browser
-   ↓
+↓
 Controller
-   ↓
+↓
 Service
-   ↓
+↓
 Repository
-   ↓
+↓
 MySQL Database
-```
 
 ---
 
 ## Project Structure
 
-```text
 src/main/java
-└── com.vcube.employeemanagementsystem
-    ├── controller
-    │     └── EmployeeController.java
-    │
-    ├── model
-    │     └── Employee.java
-    │
-    ├── repository
-    │     └── EmployeeRepository.java
-    │
-    ├── service
-    │     └── EmployeeService.java
-    │
-    ├── serviceimpl
-    │     └── EmployeeServiceImpl.java
-    │
-    └── EmployeeManagementSystemApplication.java
+
+com.vcube.ems
+
+├── controller
+
+│ └── EmployeeController.java
+
+├── model
+
+│ └── Employee.java
+
+├── repository
+
+│ └── EmployeeRepository.java
+
+├── service
+
+│ └── EmployeeService.java
+
+├── serviceimpl
+
+│ └── EmployeeServiceImpl.java
+
+├── exception
+
+│ ├── EmployeeNotFoundException.java
+
+│ └── GlobalExceptionHandler.java
+
+└── EmployeeManagementSystemApplication.java
 
 src/main/resources
+
 ├── templates
-│     └── employee-form.html
-│
+
+│ ├── employee-form.html
+
+│ └── error.html
+
 └── application.properties
-```
 
 ---
 
 ## CRUD Operations
 
-The Employee Management System provides complete CRUD (Create, Read, Update, Delete) functionality. Users can add new employee records through the employee registration form, view all employees in a dynamically generated table, update existing employee information using the edit feature, and remove employee records using the delete functionality. All operations are performed through a user-friendly web interface and are synchronized with the MySQL database using Spring Data JPA and Hibernate.
+The Employee Management System provides complete CRUD (Create, Read, Update, Delete) functionality. Users can add employee records using the Bootstrap form, view employee data in a tabular format, update employee information through the edit functionality, and delete records with confirmation prompts. All operations are synchronized with the MySQL database using Spring Data JPA and Hibernate.
+
+---
+
+## Advanced Features Implemented
+
+* Form Validation using Jakarta Validation API
+* Pagination using Spring Data Pageable
+* Search Employees by Name
+* Sorting by Name, Department, and Salary
+* Global Exception Handling
+* Custom Error Page
+* Bootstrap Responsive User Interface
+* Dynamic Add/Edit Form
+* Delete Confirmation Dialog
 
 ---
 
 ## Screenshots
 
-### Home Page
+### 1. Home Page Dashboard
 
-![Home Page](screenshots/home-page.png)
+![Home Page](screenshots/home-page-dashboard.png)
 
-### Employee Records
+### 2. Add Employee Form
 
-![Employee Records](screenshots/employee-records.png)
+![Add Employee](screenshots/add-employee-form.png)
 
-### Edit Employee
+### 3. Form Validation
+
+![Validation](screenshots/form-validation.png)
+
+### 4. Edit Employee
 
 ![Edit Employee](screenshots/edit-employee.png)
 
-### MySQL Database
+### 5. Search Functionality
+
+![Search](screenshots/search-employee.png)
+
+### 6. Sorting Functionality
+
+![Sorting](screenshots/sorting-employees.png)
+
+### 7. Pagination
+
+![Pagination](screenshots/pagination.png)
+
+### 8. Delete Confirmation
+
+![Delete Confirmation](screenshots/delete-confirmation.png)
+
+### 9. Custom Error Page
+
+![Error Page](screenshots/custom-error-page.png)
+
+### 10. MySQL Database Records
 
 ![Database](screenshots/mysql-database.png)
 
@@ -127,51 +187,43 @@ The Employee Management System provides complete CRUD (Create, Read, Update, Del
 
 ## Database Setup
 
-Create a database in MySQL:
+Create database:
 
-```sql
 CREATE DATABASE employeedb;
-```
 
-Use the database:
+Use database:
 
-```sql
 USE employeedb;
-```
 
-The employee table will be automatically created by Hibernate when the application starts.
+The employee table will be created automatically by Hibernate.
 
-You can also import the provided:
+You can also import:
 
-```text
 employeedb.sql
-```
-
-file.
 
 ---
 
 ## Application Configuration
 
-Update the database credentials in:
+Update database credentials in:
 
-```properties
 src/main/resources/application.properties
-```
 
-```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/employeedb
+
 spring.datasource.username=root
+
 spring.datasource.password=your_password
 
 spring.jpa.hibernate.ddl-auto=update
+
 spring.jpa.show-sql=true
+
 spring.jpa.properties.hibernate.format_sql=true
 
 spring.thymeleaf.cache=false
 
 server.port=9999
-```
 
 ---
 
@@ -179,31 +231,23 @@ server.port=9999
 
 1. Clone the repository
 
-```bash
-git clone https://github.com/yourusername/employee-management-system.git
-```
+git clone https://github.com/Adithya-jilakara/springboot-employee-management-system.git
 
-2. Open the project in Spring Tool Suite or Eclipse
+2. Open the project in STS or Eclipse
 
 3. Create MySQL database
 
-```sql
 CREATE DATABASE employeedb;
-```
 
-4. Update database username and password in application.properties
+4. Update database credentials
 
-5. Run
+5. Run:
 
-```text
 EmployeeManagementSystemApplication.java
-```
 
-6. Open browser
+6. Open browser:
 
-```text
 http://localhost:9999/
-```
 
 ---
 
@@ -211,56 +255,45 @@ http://localhost:9999/
 
 Through this project, I learned:
 
-- Spring Boot Project Setup
-- MVC Architecture
-- Controller Layer
-- Service Layer
-- Repository Layer
-- Dependency Injection
-- Spring Data JPA
-- Hibernate ORM
-- Entity Mapping
-- Thymeleaf Form Binding
-- Data Binding
-- CRUD Operations
-- MySQL Integration
-- Git & GitHub Project Management
+* Spring Boot Project Setup
+* MVC Architecture
+* Controller Layer
+* Service Layer
+* Repository Layer
+* Dependency Injection
+* Spring Data JPA
+* Hibernate ORM
+* Entity Mapping
+* Thymeleaf Form Binding
+* Data Binding
+* CRUD Operations
+* Bean Validation
+* Pagination using Pageable
+* Search using Derived Query Methods
+* Sorting using Spring Data JPA
+* Global Exception Handling
+* Bootstrap Integration
+* MySQL Integration
+* Git & GitHub Project Management
 
 ---
 
 ## Future Enhancements
 
-- Form Validation
-- Pagination
-- Search Functionality
-- Sorting
-- Exception Handling
-- Spring Security Authentication
-- Role Based Authorization
-- REST APIs
-- Responsive UI using Bootstrap
+* Spring Security Authentication
+* Role-Based Authorization
+* REST API Development
+* Angular Frontend Integration
+* Dashboard Analytics
+* Export Employee Data to Excel/PDF
+* Docker Deployment
 
 ---
 
 ## Author
 
-### Adithya Jilakara
+Adithya Jilakara
 
 Java Full Stack Developer Aspirant
 
-Skills:
-- Java
-- JDBC
-- Servlets
-- JSP
-- Spring Boot
-- Hibernate
-- MySQL
-- HTML
-- CSS
-- Bootstrap
-- JavaScript
-- Git & GitHub
-
----
 
